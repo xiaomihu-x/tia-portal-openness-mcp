@@ -45,6 +45,8 @@ npx -y github:xiaomihu-x/tia-portal-openness-mcp
 然后**完全退出并重启** WorkBuddy，在连接器页信任/启用。首次启动要 clone 仓库 + 安装依赖，会慢一些。
 
 > `timeout: 600000` 不要省：Portal 冷启动单次调用需 30–300 秒，MCP 默认 30 秒必超时。
+>
+> **私有仓库注意**：若仓库是 private，`npx github:` 会在 clone 阶段失败，需要本机先登录 GitHub（凭据管理器 / `gh auth login` / `GITHUB_TOKEN`），或把使用者加为 collaborator。想让朋友免登录直接安装，请把仓库设为 public。
 
 ### B. clone 到本地，用固定路径
 
