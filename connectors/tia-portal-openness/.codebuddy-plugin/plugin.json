@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tia-portal-openness",
+  "version": "1.2.0",
+  "description": "通过西门子 TIA Portal Openness API 用自然语言驱动本机 TIA Portal 完成 PLC 工程创建、设备与程序块管理、SCL 导入生成、编译、保存与下载等操作。仅支持安装在本机的 Windows 版 TIA Portal。",
+  "keywords": ["mcp", "connector", "skills", "tia-portal", "openness", "plc", "siemens", "s7"],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "name": "TIA Portal Openness",
+        "name_en": "TIA Portal Openness",
+        "name_zh": "西门子 TIA Portal Openness",
+        "description_zh": "驱动本机 TIA Portal（V16/V17/V20/V21）完成 PLC 工程创建、设备与程序块管理、SCL 导入生成、编译、保存与下载。写操作都需要二次确认，下载到真实 PLC 为高风险操作。",
+        "description_en": "Drive a local TIA Portal installation to create PLC projects, manage devices and blocks, import SCL sources, compile, save and download. All write operations require confirmation; downloading to a real PLC is high risk.",
+        "examples_zh": [
+          "探测本机装了哪些 TIA Portal 版本，以及 Openness 权限是否就绪",
+          "列出 D:\\PLC 目录下所有 TIA 工程，并打开 Demo 工程",
+          "查看 PLC_1 里有哪些程序块，并读取 OB1 的内容",
+          "新建一个工程并添加一个 S7-1500 CPU，然后导入 SCL 生成块",
+          "把 Main.scl 导入到 PLC_1 并生成块，然后编译工程",
+          "检查编译有没有错误，确认无误后保存工程",
+          "把工程下载到 PLC_1（高风险操作）"
+        ],
+        "examples_en": [
+          "Detect which TIA Portal versions are installed and whether Openness access is ready",
+          "List all TIA projects under D:\\PLC and open the Demo project",
+          "List blocks in PLC_1 and read the source of OB1",
+          "Create a new project, add an S7-1500 CPU, then import SCL to generate blocks",
+          "Import Main.scl into PLC_1, generate blocks, then compile the project",
+          "Check compile errors and save the project if clean",
+          "Download the project to PLC_1 (high risk)"
+        ]
+      },
+      "policy": {
+        "mcpServers": {
+          "connector:tia-portal-openness": { "timeout": 600000 }
+        },
+        "minWorkbuddyVersion": "4.24.0"
+      }
+    }
+  }
+}

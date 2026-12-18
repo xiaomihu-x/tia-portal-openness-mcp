@@ -1,0 +1,32 @@
+{
+  "name": "tia-portal-openness-mcp",
+  "version": "1.2.0",
+  "description": "MCP server that drives Siemens TIA Portal via the Openness API (Windows only).",
+  "type": "module",
+  "bin": {
+    "tia-portal-openness-mcp": "bin/entry.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "win32"
+  ],
+  "scripts": {
+    "start": "node bin/entry.mjs",
+    "smoke": "node ../tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  },
+  "keywords": [
+    "mcp",
+    "tia-portal",
+    "openness",
+    "plc",
+    "siemens",
+    "s7"
+  ],
+  "license": "MIT"
+}

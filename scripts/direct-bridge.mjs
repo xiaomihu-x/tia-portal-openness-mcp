@@ -1,0 +1,10 @@
+import { spawn } from 'node:child_process';
+const PS = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
+const BRIDGE = 'D:\\workBuddy\\TIA_Ness\\server\\bridge\\OpennessBridge.ps1';
+const action = process.argv[2] || 'create_project';
+const params = process.argv[3] || '{}';
+const child = spawn(PS, ['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',BRIDGE,'-Action',action,'-ParamsJson','{}','-Version',(process.env.TIA_VER || 'V21'),'-Mode',(process.env.TIA_MODE || 'headless')], { stdio:['ignore','pipe','pipe'], env: { ...process.env, TIA_PARAMS_JSON: params } });
+let out='',err='';
+child.stdout.on('data',b=>out+=b.toString('utf8'));
+child.stderr.on('data',b=>{err+=b.toString('utf8');process.stderr.write(b.toString('utf8'));});
+child.on('close',c=>{ console.log('EXIT',c); console.log('STDOUT:',out.trim()); });
