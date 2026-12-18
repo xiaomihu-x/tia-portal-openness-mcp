@@ -29,5 +29,13 @@
     "s7",
     "workbuddy"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaomihu-x/tia-portal-openness-mcp.git"
+  },
+  "homepage": "https://github.com/xiaomihu-x/tia-portal-openness-mcp",
+  "bugs": {
+    "url": "https://github.com/xiaomihu-x/tia-portal-openness-mcp/issues"
+  }
 }

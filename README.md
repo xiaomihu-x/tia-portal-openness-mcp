@@ -24,18 +24,18 @@
 仓库根有 `package.json` + `bin`，所以 npm 的 git spec 可直接执行：
 
 ```bash
-npx -y github:OWNER/tia-portal-openness-mcp
-# 锁版本更稳：npx -y github:OWNER/tia-portal-openness-mcp#v1.2.0
+npx -y github:xiaomihu-x/tia-portal-openness-mcp
+# 锁版本更稳：npx -y github:xiaomihu-x/tia-portal-openness-mcp#v1.2.0
 ```
 
-在 WorkBuddy 的「连接器 / 插件 → 自定义连接器」里粘（`OWNER` 换成你的 GitHub 用户名，仓库名 `tia-portal-openness-mcp`）：
+在 WorkBuddy 的「连接器 / 插件 → 自定义连接器」里粘（仓库地址已按 `xiaomihu-x/tia-portal-openness-mcp` 填好）：
 
 ```json
 {
   "connector:tia-portal-openness": {
     "type": "stdio",
     "command": "npx",
-    "args": ["-y", "github:OWNER/tia-portal-openness-mcp#v1.2.0"],
+    "args": ["-y", "github:xiaomihu-x/tia-portal-openness-mcp#v1.2.0"],
     "timeout": 600000,
     "disabled": false
   }
@@ -49,7 +49,7 @@ npx -y github:OWNER/tia-portal-openness-mcp
 ### B. clone 到本地，用固定路径
 
 ```bash
-git clone https://github.com/OWNER/tia-portal-openness-mcp.git
+git clone https://github.com/xiaomihu-x/tia-portal-openness-mcp.git
 cd REPO && npm install
 ```
 
