@@ -48,6 +48,39 @@ npx -y github:xiaomihu-x/tia-portal-openness-mcp
 >
 > **私有仓库注意**：若仓库是 private，`npx github:` 会在 clone 阶段失败，需要本机先登录 GitHub（凭据管理器 / `gh auth login` / `GITHUB_TOKEN`），或把使用者加为 collaborator。想让朋友免登录直接安装，请把仓库设为 public。
 
+### A2. 从 Gitee 私有仓库安装（国内访问）
+
+Gitee 同步镜像：`https://gitee.com/xiaomihu-x/tia-portal-openness-mcp`（私有仓库，需先获得仓库访问权限）。
+
+npm 不支持 `gitee:` 简写，要用完整的 `git+https` spec：
+
+```bash
+npx -y git+https://gitee.com/xiaomihu-x/tia-portal-openness-mcp.git#v1.2.0
+```
+
+WorkBuddy 自定义连接器配置：
+
+```json
+{
+  "connector:tia-portal-openness": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "git+https://gitee.com/xiaomihu-x/tia-portal-openness-mcp.git#v1.2.0"],
+    "timeout": 600000,
+    "disabled": false
+  }
+}
+```
+
+私有仓库认证：先在 Windows 凭据管理器保存 Gitee 凭据（用户名 = Gitee 登录名，密码 = Gitee 私人令牌，令牌需 `projects` 权限）：
+
+```bash
+git config --global credential.helper manager
+git clone https://gitee.com/xiaomihu-x/tia-portal-openness-mcp.git
+```
+
+若 WorkBuddy 以无 shell 的方式启动 `npx` 报 `ENOENT`，把 `command` 改成 WorkBuddy 自带的 `node.exe`，`args` 改成 `["<npm 目录>\\npm-cli.js", "exec", "--yes", "--package=git+https://gitee.com/xiaomihu-x/tia-portal-openness-mcp.git#v1.2.0", "--", "tia-portal-openness-mcp"]`。
+
 ### B. clone 到本地，用固定路径
 
 ```bash
